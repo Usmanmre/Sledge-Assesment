@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import logging
@@ -19,6 +18,8 @@ class ExtractedDocument:
     source: str
     text: str
     page_count: int | None = None
+    empty_pages: tuple[int, ...] = ()
+    pages: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, str | int | None]:
         return asdict(self)
@@ -40,7 +41,7 @@ def extract_document(source: str | Path) -> ExtractedDocument:
     if suffix in SUPPORTED_TEXT_SUFFIXES:
         text = path.read_text(encoding="utf-8")
         logger.info("Extracted %d characters from %s", len(text), path.name)
-        return ExtractedDocument(source=str(path), text=text)
+        return ExtractedDocument(source=str(path), text=text, pages=(text,))
 
     raise ValueError(f"Unsupported input format: {path.suffix or '<none>'}")
 
@@ -48,12 +49,17 @@ def extract_document(source: str | Path) -> ExtractedDocument:
 def _extract_pdf(path: Path) -> ExtractedDocument:
     reader = PdfReader(str(path))
     pages: list[str] = []
+    empty: list[int] = []
+    page_texts: list[str] = []
 
     for page_number, page in enumerate(reader.pages, start=1):
         page_text = page.extract_text() or ""
+        page_texts.append(page_text.strip())
 
         if not page_text.strip():
             logger.warning("No text found on page %d of %s", page_number, path.name)
+            empty.append(page_number)
+            continue
 
         pages.append(f"\n--- PAGE {page_number} ---\n{page_text.strip()}\n")
 
@@ -70,6 +76,8 @@ def _extract_pdf(path: Path) -> ExtractedDocument:
         source=str(path),
         text=text,
         page_count=len(reader.pages),
+        empty_pages=tuple(empty),
+        pages=tuple(page_texts),
     )
 
 
