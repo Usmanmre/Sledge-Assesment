@@ -33,8 +33,6 @@ Each field includes:
 
 - `value`: Extracted value.
 - `confidence`: Model-generated confidence score between 0 and 1.
-- `quote`: Supporting evidence from the document.
-- `page`: Page number containing the evidence, where applicable.
 
 Missing information is represented as `null` rather than inferred.
 
