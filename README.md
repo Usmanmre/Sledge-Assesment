@@ -55,19 +55,33 @@ Validation failures are preserved in the output and flagged for human review rat
 
 ```text
 .
+Sledge-Assignment/
 ├── extractor/
 │   ├── __init__.py
+│   ├── cli.py
+│   ├── evaluate.py
 │   ├── ingest.py
 │   ├── llm.py
 │   ├── schemas.py
-│   ├── validation.py
-│   └── cli.py
+│   └── validation.py
+├── outputs/
+│   ├── test_results/
+│   ├── CO-01.json
+│   ├── CO-02.json
+│   ├── CO-03.json
+│   ├── CO-04.json
+│   ├── CO-05.json
+│   └── CO-06.json
 ├── tests/
+│   ├── conftest.py
 │   ├── test_ingest.py
 │   └── test_validation.py
-├── samples/
-├── requirements.txt
-└── README.md
+├── .env
+├── .env.example
+├── .gitignore
+├── Makefile
+├── README.md
+└── requirements.txt
 ```
 
 ## Requirements
